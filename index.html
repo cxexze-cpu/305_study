@@ -1,612 +1,636 @@
 <!DOCTYPE html>
 <html lang="ko">
+
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>김지원 | 디자이너 명함</title>
-  <style>
-    :root {
-      --bg-top: #eef7eb;
-      --bg-mid: #ddefd8;
-      --bg-bottom: #cae4c7;
-      --card-bg: #fcfdf8;
-      --card-border: #cde2ca;
-      --green-deep: #2e4736;
-      --green-mid: #537a5d;
-      --green-soft: #7fae86;
-      --green-pastel: #e4f2e1;
-      --green-chip-hover: #d5ebd1;
-      --wood-brown: #6f5e4d;
-      --sun-glow: #f9efc2;
-      --shadow-soft: 0 20px 50px rgba(68, 102, 74, 0.14);
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html,
-    body {
-      min-height: 100%;
-    }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", sans-serif;
-      background: linear-gradient(165deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bottom) 100%);
-      color: var(--green-deep);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px 16px;
-      position: relative;
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* 지브리 숲속 햇살 & 언덕 배경 */
-    .sky-glow {
-      position: fixed;
-      top: -120px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 520px;
-      height: 520px;
-      background: radial-gradient(circle, rgba(255, 250, 214, 0.72) 0%, rgba(255, 250, 214, 0) 70%);
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .hills {
-      position: fixed;
-      inset: auto 0 0 0;
-      width: 100%;
-      height: 220px;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    /* 떠다니는 나뭇잎 & 홀씨 파티클 */
-    .floating-layer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-      z-index: 1;
-    }
-
-    .leaf {
-      position: absolute;
-      opacity: 0.55;
-      animation: floatLeaf linear infinite;
-      will-change: transform, opacity;
-    }
-
-    @keyframes floatLeaf {
-      0% {
-        transform: translateY(-10vh) translateX(0) rotate(0deg);
-        opacity: 0;
-      }
-      15% {
-        opacity: 0.65;
-      }
-      85% {
-        opacity: 0.55;
-      }
-      100% {
-        transform: translateY(110vh) translateX(48px) rotate(240deg);
-        opacity: 0;
-      }
-    }
-
-    /* 메인 명함 카드 */
-    .card-wrap {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      max-width: 420px;
-      perspective: 1000px;
-    }
-
-    .card {
-      background: var(--card-bg);
-      border: 2px solid var(--card-border);
-      border-radius: 30px;
-      padding: 40px 28px 32px;
-      box-shadow: var(--shadow-soft), inset 0 0 0 6px rgba(235, 246, 232, 0.65);
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
-    }
-
-    .card:hover {
-      box-shadow: 0 26px 60px rgba(68, 102, 74, 0.19), inset 0 0 0 6px rgba(235, 246, 232, 0.8);
-    }
-
-    /* 카드 상단 햇빛 띠 & 코너 식물 장식 */
-    .card-ribbon {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 8px;
-      background: linear-gradient(90deg, #b8dcb4, #f2e8b3, #9ecf9c);
-    }
-
-    .corner-vine {
-      position: absolute;
-      width: 84px;
-      height: 84px;
-      opacity: 0.55;
-      pointer-events: none;
-    }
-
-    .corner-vine.top-left {
-      top: 10px;
-      left: 10px;
-    }
-
-    .corner-vine.bottom-right {
-      bottom: 8px;
-      right: 8px;
-      transform: rotate(180deg);
-    }
-
-    /* 아바타 (지브리 감성 새싹 정령 일러스트) */
-    .avatar-box {
-      width: 92px;
-      height: 92px;
-      margin: 0 auto 18px;
-      border-radius: 50%;
-      background: linear-gradient(145deg, #e9f5e6 0%, #d4ead0 100%);
-      border: 2px solid #b8d8b4;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 8px 20px rgba(105, 148, 111, 0.15);
-      cursor: pointer;
-      transition: transform 0.3s ease;
-      position: relative;
-    }
-
-    .avatar-box:hover {
-      transform: scale(1.06) rotate(-2deg);
-    }
-
-    .avatar-box.hop {
-      animation: gentleHop 0.55s ease;
-    }
-
-    @keyframes gentleHop {
-      0%, 100% { transform: translateY(0) scale(1); }
-      40% { transform: translateY(-9px) scale(1.06); }
-      70% { transform: translateY(2px) scale(0.98); }
-    }
-
-    /* 이름 및 소개 */
-    .role-badge {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      color: var(--green-mid);
-      background: var(--green-pastel);
-      border: 1px solid #c9e1c5;
-      padding: 5px 14px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-    }
-
-    .name {
-      font-size: 2rem;
-      font-weight: 800;
-      color: var(--green-deep);
-      letter-spacing: -0.02em;
-      margin-bottom: 12px;
-    }
-
-    .intro {
-      font-size: 1rem;
-      line-height: 1.65;
-      color: #465d4c;
-      word-break: keep-all;
-      max-width: 310px;
-      margin: 0 auto 24px;
-    }
-
-    /* 부드러운 구분선 */
-    .divider {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      margin: 0 auto 22px;
-      width: 78%;
-      color: #9dc09f;
-    }
-
-    .divider::before,
-    .divider::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, #c9dfc6, transparent);
-    }
-
-    /* 관심 분야 */
-    .section-label {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--wood-brown);
-      margin-bottom: 12px;
-      letter-spacing: 0.02em;
-    }
-
-    .interests {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-      margin-bottom: 26px;
-    }
-
-    .interest-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 14px;
-      border-radius: 999px;
-      background: var(--green-pastel);
-      border: 1px solid #c6dfc2;
-      color: var(--green-deep);
-      font-size: 0.88rem;
-      font-weight: 600;
-      transition: background 0.2s ease, transform 0.2s ease;
-      user-select: none;
-    }
-
-    .interest-chip:hover {
-      background: var(--green-chip-hover);
-      transform: translateY(-2px);
-    }
-
-    /* 연락처 영역 */
-    .contact-box {
-      background: #f3f9f1;
-      border: 1.5px dashed #b9d7b5;
-      border-radius: 20px;
-      padding: 16px 16px 14px;
-    }
-
-    .email-text {
-      display: block;
-      font-size: 0.98rem;
-      font-weight: 700;
-      color: var(--green-deep);
-      text-decoration: none;
-      margin-bottom: 12px;
-      word-break: break-all;
-    }
-
-    .email-text:hover {
-      color: var(--green-mid);
-      text-decoration: underline;
-      text-underline-offset: 4px;
-    }
-
-    .contact-actions {
-      display: flex;
-      gap: 8px;
-      justify-content: center;
-    }
-
-    .btn {
-      flex: 1;
-      min-height: 44px;
-      border-radius: 14px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      font-family: inherit;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      text-decoration: none;
-      transition: transform 0.18s ease, background 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .btn:active {
-      transform: scale(0.97);
-    }
-
-    .btn-primary {
-      background: #6da176;
-      color: #ffffff;
-      border: none;
-      box-shadow: 0 6px 16px rgba(109, 161, 118, 0.28);
-    }
-
-    .btn-primary:hover {
-      background: #5b8e64;
-    }
-
-    .btn-secondary {
-      background: #ffffff;
-      color: var(--green-deep);
-      border: 1.5px solid #c3dcc0;
-    }
-
-    .btn-secondary:hover {
-      background: #eaf5e7;
-    }
-
-    /* 토스트 알림 */
-    .toast {
-      position: fixed;
-      bottom: 28px;
-      left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background: rgba(46, 71, 54, 0.94);
-      color: #fcfdf8;
-      padding: 11px 20px;
-      border-radius: 999px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      box-shadow: 0 10px 24px rgba(34, 52, 39, 0.22);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s ease, transform 0.25s ease;
-      z-index: 20;
-      white-space: nowrap;
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    /* 모바일 최적화 */
-    @media (max-width: 480px) {
-      body {
-        padding: 18px 14px;
-      }
-
-      .card {
-        padding: 34px 20px 26px;
-        border-radius: 26px;
-      }
-
-      .name {
-        font-size: 1.78rem;
-      }
-
-      .intro {
-        font-size: 0.95rem;
-      }
-
-      .contact-actions {
-        flex-direction: column;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .leaf,
-      .avatar-box.hop {
-        animation: none;
-      }
-      .card,
-      .btn,
-      .interest-chip {
-        transition: none;
-      }
-    }
-  </style>
-</head>
-<body>
-  <div class="sky-glow" aria-hidden="true"></div>
-
-  <!-- 부드러운 지브리풍 초원 언덕 -->
-  <svg class="hills" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
-    <path fill="#cbe4c7" fill-opacity="0.7" d="M0,130 C260,60 480,180 760,120 C1040,60 1240,145 1440,100 L1440,220 L0,220 Z"></path>
-    <path fill="#b8d9b5" fill-opacity="0.6" d="M0,165 C340,120 620,205 940,150 C1180,110 1320,175 1440,155 L1440,220 L0,220 Z"></path>
-  </svg>
-
-  <!-- 떠다니는 나뭇잎 레이어 -->
-  <div class="floating-layer" id="floatingLayer" aria-hidden="true"></div>
-
-  <main class="card-wrap">
-    <article class="card" id="businessCard">
-      <div class="card-ribbon" aria-hidden="true"></div>
-
-      <!-- 모서리 덩굴 장식 -->
-      <svg class="corner-vine top-left" viewBox="0 0 100 100" fill="none" aria-hidden="true">
-        <path d="M10 78 C16 45 38 22 76 12" stroke="#8ab88f" stroke-width="2.4" stroke-linecap="round" />
-        <path d="M25 50 C14 42 14 28 28 28 C33 36 32 45 25 50 Z" fill="#b7dab5" />
-        <path d="M46 27 C42 14 55 8 62 19 C59 26 52 29 46 27 Z" fill="#cbe5c6" />
-      </svg>
-      <svg class="corner-vine bottom-right" viewBox="0 0 100 100" fill="none" aria-hidden="true">
-        <path d="M10 78 C16 45 38 22 76 12" stroke="#8ab88f" stroke-width="2.4" stroke-linecap="round" />
-        <path d="M25 50 C14 42 14 28 28 28 C33 36 32 45 25 50 Z" fill="#b7dab5" />
-        <path d="M46 27 C42 14 55 8 62 19 C59 26 52 29 46 27 Z" fill="#cbe5c6" />
-      </svg>
-
-      <!-- 지브리 숲속 정령 & 새싹 아바타 -->
-      <button type="button" class="avatar-box" id="avatarBtn" aria-label="숲속 새싹 인사하기" title="눌러보세요!">
-        <svg width="58" height="58" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-          <!-- 머리 위 새싹 -->
-          <path d="M32 22 C32 14 32 12 32 10" stroke="#5b8e64" stroke-width="2.6" stroke-linecap="round" />
-          <path d="M32 14 C24 14 20 8 24 5 C29 4 32 10 32 14 Z" fill="#8cc48e" />
-          <path d="M32 14 C40 14 44 8 40 5 C35 4 32 10 32 14 Z" fill="#6fa975" />
-          <!-- 둥근 숲 요정 실루엣 -->
-          <path d="M17 44 C17 29 23 22 32 22 C41 22 47 29 47 44 C47 52 40 56 32 56 C24 56 17 52 17 44 Z" fill="#f7fbf4" stroke="#7fae86" stroke-width="2.4" />
-          <!-- 눈과 볼터치 -->
-          <circle cx="26.5" cy="37" r="2.3" fill="#2e4736" />
-          <circle cx="37.5" cy="37" r="2.3" fill="#2e4736" />
-          <ellipse cx="22.5" cy="40.5" rx="3" ry="1.8" fill="#f1b7a4" opacity="0.7" />
-          <ellipse cx="41.5" cy="40.5" rx="3" ry="1.8" fill="#f1b7a4" opacity="0.7" />
-          <!-- 미소 -->
-          <path d="M29 41.5 Q32 44.5 35 41.5" stroke="#2e4736" stroke-width="2" stroke-linecap="round" />
-          <!-- 작은 나뭇잎 스카프 -->
-          <path d="M24 49 Q32 53 40 49" stroke="#93c497" stroke-width="3" stroke-linecap="round" />
-        </svg>
-      </button>
-
-      <div class="role-badge">디자이너 명함</div>
-      <h1 class="name">김지원</h1>
-      <p class="intro">모든 연령의 사람들이 쉽고 편한 세상을 만들고 싶은 디자이너</p>
-
-      <div class="divider" aria-hidden="true">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-          <path d="M12 3C7 8 6 14 12 20C18 14 17 8 12 3Z" fill="#9cc89e" />
-          <path d="M12 6V19" stroke="#629368" stroke-width="1.6" stroke-linecap="round" />
-        </svg>
-      </div>
-
-      <section aria-labelledby="interest-heading">
-        <h2 class="section-label" id="interest-heading">관심 분야</h2>
-        <div class="interests">
-          <span class="interest-chip">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <rect x="3" y="4" width="18" height="14" rx="3" stroke="#4f7c58" stroke-width="2" />
-              <path d="M8 20H16" stroke="#4f7c58" stroke-width="2" stroke-linecap="round" />
-            </svg>
-            UI/UX 디자이너
-          </span>
-          <span class="interest-chip">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <circle cx="12" cy="8" r="4" stroke="#4f7c58" stroke-width="2" />
-              <path d="M5 20C5 16.5 8.1 14 12 14C15.9 14 19 16.5 19 20" stroke="#4f7c58" stroke-width="2" stroke-linecap="round" />
-            </svg>
-            UX
-          </span>
-          <span class="interest-chip">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M5 18V12M12 18V7M19 18V10" stroke="#4f7c58" stroke-width="2.2" stroke-linecap="round" />
-            </svg>
-            데이터 분석
-          </span>
-        </div>
-      </section>
-
-      <section class="contact-box" aria-labelledby="contact-heading">
-        <h2 class="section-label" id="contact-heading">연락 방법</h2>
-        <a class="email-text" href="mailto:cxexze@gmail.com">cxexze@gmail.com</a>
-        <div class="contact-actions">
-          <a class="btn btn-primary" href="mailto:cxexze@gmail.com">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" stroke-width="2" />
-              <path d="M4 7L12 13L20 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-            </svg>
-            메일 보내기
-          </a>
-          <button type="button" class="btn btn-secondary" id="copyBtn">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="2" />
-              <path d="M6 15H5C3.9 15 3 14.1 3 13V5C3 3.9 3.9 3 5 3H13C14.1 3 15 3.9 15 5V6" stroke="currentColor" stroke-width="2" />
-            </svg>
-            이메일 복사
-          </button>
-        </div>
-      </section>
-    </article>
-  </main>
-
-  <div class="toast" id="toast" role="status" aria-live="polite">이메일 주소가 복사되었어요!</div>
-
-  <script>
-    (function () {
-      const email = "cxexze@gmail.com";
-      const copyBtn = document.getElementById("copyBtn");
-      const toast = document.getElementById("toast");
-      const avatarBtn = document.getElementById("avatarBtn");
-      const card = document.getElementById("businessCard");
-      const floatingLayer = document.getElementById("floatingLayer");
-      let toastTimer = null;
-
-      function showToast(message) {
-        toast.textContent = message;
-        toast.classList.add("show");
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () {
-          toast.classList.remove("show");
-        }, 2200);
-      }
-
-      // 이메일 복사 기능
-      copyBtn.addEventListener("click", function () {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(email).then(
-            function () {
-              showToast("이메일 주소가 복사되었어요!");
-            },
-            function () {
-              fallbackCopy();
-            }
-          );
-        } else {
-          fallbackCopy();
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>명함 김지원</title>
+    <style>
+        :root {
+            --bg-top: #eef7eb;
+            --bg-mid: #ddefd8;
+            --bg-bottom: #cae4c7;
+            --card-bg: #fcfdf8;
+            --card-border: #cde2ca;
+            --green-deep: #2e4736;
+            --green-mid: #537a5d;
+            --green-soft: #7fae86;
+            --green-pastel: #e4f2e1;
+            --green-chip-hover: #d5ebd1;
+            --wood-brown: #6f5e4d;
+            --sun-glow: #f9efc2;
+            --shadow-soft: 0 20px 50px rgba(68, 102, 74, 0.14);
         }
-      });
 
-      function fallbackCopy() {
-        const tempInput = document.createElement("input");
-        tempInput.value = email;
-        document.body.appendChild(tempInput);
-        tempInput.select();
-        document.execCommand("copy");
-        document.body.removeChild(tempInput);
-        showToast("이메일 주소가 복사되었어요!");
-      }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-      // 아바타 클릭 시 반가운 인사 애니메이션
-      avatarBtn.addEventListener("click", function () {
-        avatarBtn.classList.remove("hop");
-        void avatarBtn.offsetWidth;
-        avatarBtn.classList.add("hop");
-        showToast("반갑습니다! 디자이너 김지원입니다.");
-      });
+        html,
+        body {
+            min-height: 100%;
+        }
 
-      // 데스크톱 환경에서 부드러운 카드 기울기 효과
-      if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-        card.addEventListener("mousemove", function (e) {
-          const rect = card.getBoundingClientRect();
-          const x = (e.clientX - rect.left) / rect.width - 0.5;
-          const y = (e.clientY - rect.top) / rect.height - 0.5;
-          card.style.transform = "rotateY(" + (x * 5).toFixed(2) + "deg) rotateX(" + (-y * 5).toFixed(2) + "deg)";
-        });
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", sans-serif;
+            background: linear-gradient(165deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bottom) 100%);
+            color: var(--green-deep);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 16px;
+            position: relative;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
 
-        card.addEventListener("mouseleave", function () {
-          card.style.transform = "rotateY(0deg) rotateX(0deg)";
-        });
-      }
+        /* 지브리 숲속 햇살 & 언덕 배경 */
+        .sky-glow {
+            position: fixed;
+            top: -120px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 520px;
+            height: 520px;
+            background: radial-gradient(circle, rgba(255, 250, 214, 0.72) 0%, rgba(255, 250, 214, 0) 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
 
-      // 지브리 숲속 나뭇잎 파티클 생성
-      const leafColors = ["#98c99a", "#b4dab1", "#7eb485", "#d3e8c6"];
-      const leafCount = 12;
+        .hills {
+            position: fixed;
+            inset: auto 0 0 0;
+            width: 100%;
+            height: 220px;
+            pointer-events: none;
+            z-index: 0;
+        }
 
-      for (let i = 0; i < leafCount; i++) {
-        const leaf = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-        const size = 14 + Math.random() * 14;
-        leaf.setAttribute("viewBox", "0 0 24 24");
-        leaf.setAttribute("width", size);
-        leaf.setAttribute("height", size);
-        leaf.classList.add("leaf");
+        /* 떠다니는 나뭇잎 & 홀씨 파티클 */
+        .floating-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 1;
+        }
 
-        const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-        path.setAttribute("d", "M12 2C7 7 6 14 12 21C18 14 17 7 12 2Z");
-        path.setAttribute("fill", leafColors[i % leafColors.length]);
-        leaf.appendChild(path);
+        .leaf {
+            position: absolute;
+            opacity: 0.55;
+            animation: floatLeaf linear infinite;
+            will-change: transform, opacity;
+        }
 
-        leaf.style.left = Math.random() * 100 + "vw";
-        leaf.style.animationDuration = 11 + Math.random() * 10 + "s";
-        leaf.style.animationDelay = -(Math.random() * 18) + "s";
+        @keyframes floatLeaf {
+            0% {
+                transform: translateY(-10vh) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
 
-        floatingLayer.appendChild(leaf);
-      }
-    })();
-  </script>
+            15% {
+                opacity: 0.65;
+            }
+
+            85% {
+                opacity: 0.55;
+            }
+
+            100% {
+                transform: translateY(110vh) translateX(48px) rotate(240deg);
+                opacity: 0;
+            }
+        }
+
+        /* 메인 명함 카드 */
+        .card-wrap {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 420px;
+            perspective: 1000px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 2px solid var(--card-border);
+            border-radius: 30px;
+            padding: 40px 28px 32px;
+            box-shadow: var(--shadow-soft), inset 0 0 0 6px rgba(235, 246, 232, 0.65);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+        }
+
+        .card:hover {
+            box-shadow: 0 26px 60px rgba(68, 102, 74, 0.19), inset 0 0 0 6px rgba(235, 246, 232, 0.8);
+        }
+
+        /* 카드 상단 햇빛 띠 & 코너 식물 장식 */
+        .card-ribbon {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: linear-gradient(90deg, #b8dcb4, #f2e8b3, #9ecf9c);
+        }
+
+        .corner-vine {
+            position: absolute;
+            width: 84px;
+            height: 84px;
+            opacity: 0.55;
+            pointer-events: none;
+        }
+
+        .corner-vine.top-left {
+            top: 10px;
+            left: 10px;
+        }
+
+        .corner-vine.bottom-right {
+            bottom: 8px;
+            right: 8px;
+            transform: rotate(180deg);
+        }
+
+        /* 아바타 (지브리 감성 새싹 정령 일러스트) */
+        .avatar-box {
+            width: 92px;
+            height: 92px;
+            margin: 0 auto 18px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #e9f5e6 0%, #d4ead0 100%);
+            border: 2px solid #b8d8b4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 20px rgba(105, 148, 111, 0.15);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+
+        .avatar-box:hover {
+            transform: scale(1.06) rotate(-2deg);
+        }
+
+        .avatar-box.hop {
+            animation: gentleHop 0.55s ease;
+        }
+
+        @keyframes gentleHop {
+
+            0%,
+            100% {
+                transform: translateY(0) scale(1);
+            }
+
+            40% {
+                transform: translateY(-9px) scale(1.06);
+            }
+
+            70% {
+                transform: translateY(2px) scale(0.98);
+            }
+        }
+
+        /* 이름 및 소개 */
+        .role-badge {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            color: var(--green-mid);
+            background: var(--green-pastel);
+            border: 1px solid #c9e1c5;
+            padding: 5px 14px;
+            border-radius: 999px;
+            margin-bottom: 12px;
+        }
+
+        .name {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--green-deep);
+            letter-spacing: -0.02em;
+            margin-bottom: 12px;
+        }
+
+        .intro {
+            font-size: 1rem;
+            line-height: 1.65;
+            color: #465d4c;
+            word-break: keep-all;
+            max-width: 310px;
+            margin: 0 auto 24px;
+        }
+
+        /* 부드러운 구분선 */
+        .divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 0 auto 22px;
+            width: 78%;
+            color: #9dc09f;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #c9dfc6, transparent);
+        }
+
+        /* 관심 분야 */
+        .section-label {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--wood-brown);
+            margin-bottom: 12px;
+            letter-spacing: 0.02em;
+        }
+
+        .interests {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 26px;
+        }
+
+        .interest-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: var(--green-pastel);
+            border: 1px solid #c6dfc2;
+            color: var(--green-deep);
+            font-size: 0.88rem;
+            font-weight: 600;
+            transition: background 0.2s ease, transform 0.2s ease;
+            user-select: none;
+        }
+
+        .interest-chip:hover {
+            background: var(--green-chip-hover);
+            transform: translateY(-2px);
+        }
+
+        /* 연락처 영역 */
+        .contact-box {
+            background: #f3f9f1;
+            border: 1.5px dashed #b9d7b5;
+            border-radius: 20px;
+            padding: 16px 16px 14px;
+        }
+
+        .email-text {
+            display: block;
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: var(--green-deep);
+            text-decoration: none;
+            margin-bottom: 12px;
+            word-break: break-all;
+        }
+
+        .email-text:hover {
+            color: var(--green-mid);
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+
+        .contact-actions {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+        }
+
+        .btn {
+            flex: 1;
+            min-height: 44px;
+            border-radius: 14px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            text-decoration: none;
+            transition: transform 0.18s ease, background 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .btn-primary {
+            background: #6da176;
+            color: #ffffff;
+            border: none;
+            box-shadow: 0 6px 16px rgba(109, 161, 118, 0.28);
+        }
+
+        .btn-primary:hover {
+            background: #5b8e64;
+        }
+
+        .btn-secondary {
+            background: #ffffff;
+            color: var(--green-deep);
+            border: 1.5px solid #c3dcc0;
+        }
+
+        .btn-secondary:hover {
+            background: #eaf5e7;
+        }
+
+        /* 토스트 알림 */
+        .toast {
+            position: fixed;
+            bottom: 28px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: rgba(46, 71, 54, 0.94);
+            color: #fcfdf8;
+            padding: 11px 20px;
+            border-radius: 999px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            box-shadow: 0 10px 24px rgba(34, 52, 39, 0.22);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+            z-index: 20;
+            white-space: nowrap;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* 모바일 최적화 */
+        @media (max-width: 480px) {
+            body {
+                padding: 18px 14px;
+            }
+
+            .card {
+                padding: 34px 20px 26px;
+                border-radius: 26px;
+            }
+
+            .name {
+                font-size: 1.78rem;
+            }
+
+            .intro {
+                font-size: 0.95rem;
+            }
+
+            .contact-actions {
+                flex-direction: column;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .leaf,
+            .avatar-box.hop {
+                animation: none;
+            }
+
+            .card,
+            .btn,
+            .interest-chip {
+                transition: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="sky-glow" aria-hidden="true"></div>
+
+    <!-- 부드러운 지브리풍 초원 언덕 -->
+    <svg class="hills" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="#cbe4c7" fill-opacity="0.7"
+            d="M0,130 C260,60 480,180 760,120 C1040,60 1240,145 1440,100 L1440,220 L0,220 Z"></path>
+        <path fill="#b8d9b5" fill-opacity="0.6"
+            d="M0,165 C340,120 620,205 940,150 C1180,110 1320,175 1440,155 L1440,220 L0,220 Z"></path>
+    </svg>
+
+    <!-- 떠다니는 나뭇잎 레이어 -->
+    <div class="floating-layer" id="floatingLayer" aria-hidden="true"></div>
+
+    <main class="card-wrap">
+        <article class="card" id="businessCard">
+            <div class="card-ribbon" aria-hidden="true"></div>
+
+            <!-- 모서리 덩굴 장식 -->
+            <svg class="corner-vine top-left" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+                <path d="M10 78 C16 45 38 22 76 12" stroke="#8ab88f" stroke-width="2.4" stroke-linecap="round" />
+                <path d="M25 50 C14 42 14 28 28 28 C33 36 32 45 25 50 Z" fill="#b7dab5" />
+                <path d="M46 27 C42 14 55 8 62 19 C59 26 52 29 46 27 Z" fill="#cbe5c6" />
+            </svg>
+            <svg class="corner-vine bottom-right" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+                <path d="M10 78 C16 45 38 22 76 12" stroke="#8ab88f" stroke-width="2.4" stroke-linecap="round" />
+                <path d="M25 50 C14 42 14 28 28 28 C33 36 32 45 25 50 Z" fill="#b7dab5" />
+                <path d="M46 27 C42 14 55 8 62 19 C59 26 52 29 46 27 Z" fill="#cbe5c6" />
+            </svg>
+
+            <!-- 지브리 숲속 정령 & 새싹 아바타 -->
+            <button type="button" class="avatar-box" id="avatarBtn" aria-label="숲속 새싹 인사하기" title="눌러보세요!">
+                <svg width="58" height="58" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                    <!-- 머리 위 새싹 -->
+                    <path d="M32 22 C32 14 32 12 32 10" stroke="#5b8e64" stroke-width="2.6" stroke-linecap="round" />
+                    <path d="M32 14 C24 14 20 8 24 5 C29 4 32 10 32 14 Z" fill="#8cc48e" />
+                    <path d="M32 14 C40 14 44 8 40 5 C35 4 32 10 32 14 Z" fill="#6fa975" />
+                    <!-- 둥근 숲 요정 실루엣 -->
+                    <path d="M17 44 C17 29 23 22 32 22 C41 22 47 29 47 44 C47 52 40 56 32 56 C24 56 17 52 17 44 Z"
+                        fill="#f7fbf4" stroke="#7fae86" stroke-width="2.4" />
+                    <!-- 눈과 볼터치 -->
+                    <circle cx="26.5" cy="37" r="2.3" fill="#2e4736" />
+                    <circle cx="37.5" cy="37" r="2.3" fill="#2e4736" />
+                    <ellipse cx="22.5" cy="40.5" rx="3" ry="1.8" fill="#f1b7a4" opacity="0.7" />
+                    <ellipse cx="41.5" cy="40.5" rx="3" ry="1.8" fill="#f1b7a4" opacity="0.7" />
+                    <!-- 미소 -->
+                    <path d="M29 41.5 Q32 44.5 35 41.5" stroke="#2e4736" stroke-width="2" stroke-linecap="round" />
+                    <!-- 작은 나뭇잎 스카프 -->
+                    <path d="M24 49 Q32 53 40 49" stroke="#93c497" stroke-width="3" stroke-linecap="round" />
+                </svg>
+            </button>
+
+            <div class="role-badge">디자이너 명함</div>
+            <h1 class="name">김지원</h1>
+            <p class="intro">모든 연령의 사람들이 쉽고 편한 세상을 만들고 싶은 디자이너</p>
+
+            <div class="divider" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 3C7 8 6 14 12 20C18 14 17 8 12 3Z" fill="#9cc89e" />
+                    <path d="M12 6V19" stroke="#629368" stroke-width="1.6" stroke-linecap="round" />
+                </svg>
+            </div>
+
+            <section aria-labelledby="interest-heading">
+                <h2 class="section-label" id="interest-heading">관심 분야</h2>
+                <div class="interests">
+                    <span class="interest-chip">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <rect x="3" y="4" width="18" height="14" rx="3" stroke="#4f7c58" stroke-width="2" />
+                            <path d="M8 20H16" stroke="#4f7c58" stroke-width="2" stroke-linecap="round" />
+                        </svg>
+                        UI/UX 디자이너
+                    </span>
+                    <span class="interest-chip">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <circle cx="12" cy="8" r="4" stroke="#4f7c58" stroke-width="2" />
+                            <path d="M5 20C5 16.5 8.1 14 12 14C15.9 14 19 16.5 19 20" stroke="#4f7c58" stroke-width="2"
+                                stroke-linecap="round" />
+                        </svg>
+                        UX
+                    </span>
+                    <span class="interest-chip">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M5 18V12M12 18V7M19 18V10" stroke="#4f7c58" stroke-width="2.2"
+                                stroke-linecap="round" />
+                        </svg>
+                        데이터 분석
+                    </span>
+                </div>
+            </section>
+
+            <section class="contact-box" aria-labelledby="contact-heading">
+                <h2 class="section-label" id="contact-heading">연락 방법</h2>
+                <a class="email-text" href="mailto:cxexze@gmail.com">cxexze@gmail.com</a>
+                <div class="contact-actions">
+                    <a class="btn btn-primary" href="mailto:cxexze@gmail.com">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" stroke-width="2" />
+                            <path d="M4 7L12 13L20 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                        </svg>
+                        메일 보내기
+                    </a>
+                    <button type="button" class="btn btn-secondary" id="copyBtn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="2" />
+                            <path d="M6 15H5C3.9 15 3 14.1 3 13V5C3 3.9 3.9 3 5 3H13C14.1 3 15 3.9 15 5V6"
+                                stroke="currentColor" stroke-width="2" />
+                        </svg>
+                        이메일 복사
+                    </button>
+                </div>
+            </section>
+        </article>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">이메일 주소가 복사되었어요!</div>
+
+    <script>
+        (function () {
+            const email = "cxexze@gmail.com";
+            const copyBtn = document.getElementById("copyBtn");
+            const toast = document.getElementById("toast");
+            const avatarBtn = document.getElementById("avatarBtn");
+            const card = document.getElementById("businessCard");
+            const floatingLayer = document.getElementById("floatingLayer");
+            let toastTimer = null;
+
+            function showToast(message) {
+                toast.textContent = message;
+                toast.classList.add("show");
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(function () {
+                    toast.classList.remove("show");
+                }, 2200);
+            }
+
+            // 이메일 복사 기능
+            copyBtn.addEventListener("click", function () {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(email).then(
+                        function () {
+                            showToast("이메일 주소가 복사되었어요!");
+                        },
+                        function () {
+                            fallbackCopy();
+                        }
+                    );
+                } else {
+                    fallbackCopy();
+                }
+            });
+
+            function fallbackCopy() {
+                const tempInput = document.createElement("input");
+                tempInput.value = email;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand("copy");
+                document.body.removeChild(tempInput);
+                showToast("이메일 주소가 복사되었어요!");
+            }
+
+            // 아바타 클릭 시 반가운 인사 애니메이션
+            avatarBtn.addEventListener("click", function () {
+                avatarBtn.classList.remove("hop");
+                void avatarBtn.offsetWidth;
+                avatarBtn.classList.add("hop");
+                showToast("반갑습니다! 디자이너 김지원입니다.");
+            });
+
+            // 데스크톱 환경에서 부드러운 카드 기울기 효과
+            if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+                card.addEventListener("mousemove", function (e) {
+                    const rect = card.getBoundingClientRect();
+                    const x = (e.clientX - rect.left) / rect.width - 0.5;
+                    const y = (e.clientY - rect.top) / rect.height - 0.5;
+                    card.style.transform = "rotateY(" + (x * 5).toFixed(2) + "deg) rotateX(" + (-y * 5).toFixed(2) + "deg)";
+                });
+
+                card.addEventListener("mouseleave", function () {
+                    card.style.transform = "rotateY(0deg) rotateX(0deg)";
+                });
+            }
+
+            // 지브리 숲속 나뭇잎 파티클 생성
+            const leafColors = ["#98c99a", "#b4dab1", "#7eb485", "#d3e8c6"];
+            const leafCount = 12;
+
+            for (let i = 0; i < leafCount; i++) {
+                const leaf = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+                const size = 14 + Math.random() * 14;
+                leaf.setAttribute("viewBox", "0 0 24 24");
+                leaf.setAttribute("width", size);
+                leaf.setAttribute("height", size);
+                leaf.classList.add("leaf");
+
+                const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+                path.setAttribute("d", "M12 2C7 7 6 14 12 21C18 14 17 7 12 2Z");
+                path.setAttribute("fill", leafColors[i % leafColors.length]);
+                leaf.appendChild(path);
+
+                leaf.style.left = Math.random() * 100 + "vw";
+                leaf.style.animationDuration = 11 + Math.random() * 10 + "s";
+                leaf.style.animationDelay = -(Math.random() * 18) + "s";
+
+                floatingLayer.appendChild(leaf);
+            }
+        })();
+    </script>
 </body>
+
 </html>
